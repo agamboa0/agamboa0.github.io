@@ -1,0 +1,54 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+class Element {
+  constructor(tag='div') { this.tag=tag; this.children=[]; this.attrs={}; this.dataset={}; this.events={}; this.className=''; this.textContent=''; this.open=false; this.classList={toggle:()=>{}}; }
+  append(...items) { this.children.push(...items); }
+  replaceChildren(...items) { this.children=[...items]; }
+  setAttribute(name,value) { this.attrs[name]=value; }
+  addEventListener(name,callback) { this.events[name]=callback; }
+  showModal() { this.open=true; }
+  close() { this.open=false; if(this.events.close)this.events.close(); }
+  click() { if(this.events.click)this.events.click({target:this}); }
+}
+const grid=new Element(), dialog=new Element('dialog'), detail=new Element(), close=new Element('button'), cv=new Element('a');
+const language=['en','es'].map(lang=>{const e=new Element('button');e.dataset.lang=lang;return e});
+const filters=['all','geophysics','water'].map(filter=>{const e=new Element('button');e.dataset.filter=filter;return e});
+const staticText=['heroOne','heroTwo','projectsTitle'].map(key=>{const e=new Element();e.dataset.i18n=key;return e});
+const staticAria=['navLabel','filterLabel'].map(key=>{const e=new Element();e.dataset.aria=key;return e});
+const singles={'#project-grid':grid,'#case-dialog':dialog,'#case-content':detail,'.dialog-close':close,'#cv-link':cv};
+const lists={'[data-lang]':language,'[data-filter]':filters,'[data-i18n]':staticText,'[data-aria]':staticAria};
+const storage={};
+const ctx=vm.createContext({
+  URL,URLSearchParams,location:{href:'https://agamboa0.github.io/',search:''},
+  history:{replaceState(_state,_title,url){ctx.location.href=url.toString();ctx.location.search=url.search}},
+  localStorage:{getItem:key=>storage[key]||null,setItem:(key,value)=>{storage[key]=value}},
+  document:{documentElement:new Element('html'),querySelector:s=>singles[s],querySelectorAll:s=>lists[s]||[],createElement:tag=>new Element(tag)}
+});
+vm.runInContext(fs.readFileSync('content.js','utf8')+'\n;globalThis.allContent=CONTENT;',ctx);
+vm.runInContext(fs.readFileSync('app.js','utf8'),ctx);
+assert.equal(grid.children.length,4,'all four projects shown');
+assert.equal(ctx.document.documentElement.lang,'en');
+assert.equal(cv.href,'assets/CV_EN.pdf');
+language[1].click();
+assert.equal(ctx.document.documentElement.lang,'es');
+assert.equal(cv.href,'assets/CV_ES.pdf');
+assert.equal(storage['ago-portfolio-language'],'es');
+assert.equal(staticText[2].textContent,'Proyectos');
+filters[1].click();assert.equal(grid.children.length,2,'geophysics filter');
+filters[2].click();assert.equal(grid.children.length,2,'hydrology filter');
+filters[0].click();assert.equal(grid.children.length,4,'all projects restored');
+grid.children[0].children[1].children[3].click();assert.equal(dialog.open,true,'project opens');
+assert.equal(detail.children[0].children[1].textContent,ctx.allContent.es.projects[0].title);
+close.click();assert.equal(dialog.open,false,'project closes');
+for (const [lang,content] of Object.entries(ctx.allContent)) {
+  assert.equal(content.projects.length,4);
+  for(const project of content.projects){
+    assert.ok(project.question&&project.approach&&project.result&&project.limit,`${lang}/${project.id} content`);
+    for(const asset of [project.thumb,...project.figures.map(figure=>figure[0])]) assert.ok(fs.existsSync(path.join('.',asset)),asset);
+  }
+}
+for(const lang of ['ES','EN'])assert.ok(fs.existsSync(`assets/CV_${lang}.pdf`));
+console.log('PASS: bilingual content, 4 projects, category filters, case dialog, CV mapping and assets.');
