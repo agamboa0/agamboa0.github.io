@@ -16,7 +16,7 @@ class Element {
 const grid=new Element(), dialog=new Element('dialog'), detail=new Element(), close=new Element('button'), cv=new Element('a');
 const language=['en','es'].map(lang=>{const e=new Element('button');e.dataset.lang=lang;return e});
 const filters=['all','geophysics','water'].map(filter=>{const e=new Element('button');e.dataset.filter=filter;return e});
-const staticText=['heroOne','heroTwo','projectsTitle'].map(key=>{const e=new Element();e.dataset.i18n=key;return e});
+const staticText=['heroOne','heroTwo','projectsTitle','navContact','contactButton','contactIntro'].map(key=>{const e=new Element();e.dataset.i18n=key;return e});
 const staticAria=['navLabel','filterLabel'].map(key=>{const e=new Element();e.dataset.aria=key;return e});
 const portrait=new Element('img');portrait.dataset.alt='portraitAlt';
 const singles={'#project-grid':grid,'#case-dialog':dialog,'#case-content':detail,'.dialog-close':close,'#cv-link':cv};
@@ -40,6 +40,8 @@ assert.equal(cv.href,'assets/CV_ES.pdf');
 assert.equal(portrait.attrs.alt,'Retrato ilustrado de Alejandro Gamboa Ortiz');
 assert.equal(storage['ago-portfolio-language'],'es');
 assert.equal(staticText[2].textContent,'Proyectos');
+assert.equal(staticText[3].textContent,'Contacto');
+assert.equal(staticText[4].textContent,'Hablemos');
 filters[1].click();assert.equal(grid.children.length,2,'geophysics filter');
 filters[2].click();assert.equal(grid.children.length,2,'hydrology filter');
 filters[0].click();assert.equal(grid.children.length,4,'all projects restored');
@@ -56,4 +58,8 @@ for (const [lang,content] of Object.entries(ctx.allContent)) {
 for(const lang of ['ES','EN'])assert.ok(fs.existsSync(`assets/CV_${lang}.pdf`));
 assert.ok(fs.existsSync('assets/alejandro-watercolor.webp'));
 assert.ok(fs.statSync('assets/github-avatar.jpg').size<1000000);
+const html=fs.readFileSync('index.html','utf8');
+assert.ok(html.includes('href="mailto:agamboao@unal.edu.co"'));
+assert.ok(html.includes('id="contact"'));
+assert.ok(fs.readFileSync('styles.css','utf8').includes('text-align:justify'));
 console.log('PASS: bilingual content, 4 projects, category filters, case dialog, CV mapping and assets.');
