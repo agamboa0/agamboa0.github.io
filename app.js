@@ -37,6 +37,7 @@
     const t=CONTENT[lang];document.documentElement.lang=lang;
     document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t[el.dataset.i18n]});
     document.querySelectorAll('[data-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.aria]));
+    document.querySelectorAll('[data-alt]').forEach(el=>el.setAttribute('alt',t[el.dataset.alt]));
     document.querySelectorAll('[data-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang)));
     document.querySelector('#cv-link').href=`assets/CV_${lang.toUpperCase()}.pdf`;
     renderProjects();if(currentId&&dialog.open)renderCase(currentId);

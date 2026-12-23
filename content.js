@@ -2,7 +2,7 @@
    can be linked once their visibility and contents have been reviewed. */
 const CONTENT = {
   en: {
-    skip:'Skip to content', navLabel:'Main navigation', languageLabel:'Language', filterLabel:'Project categories', closeLabel:'Close project', navProjects:'Projects', navAbout:'About',
+    skip:'Skip to content', navLabel:'Main navigation', languageLabel:'Language', filterLabel:'Project categories', closeLabel:'Close project', navProjects:'Projects', navAbout:'About', portraitAlt:'Illustrated portrait of Alejandro Gamboa Ortiz',
     eyebrow:'GEOSCIENCE · ENGINEERING · DATA', greeting:'Hi, I’m Alejandro.', heroOne:'Understanding the Earth', heroTwo:'through data.',
     heroIntro:'Geological engineering student exploring the subsurface, water and the atmosphere through field observations, modelling and data analysis.', seeProjects:'Explore projects',
     selected:'SELECTED WORK', projectsTitle:'Projects', projectsIntro:'From field measurements to models: a selection of practical work in geophysics, hydrology and environmental data.', all:'All', geophysics:'Geophysics', water:'Hydrology & climate',
@@ -15,7 +15,7 @@ const CONTENT = {
     ]
   },
   es: {
-    skip:'Saltar al contenido', navLabel:'Navegación principal', languageLabel:'Idioma', filterLabel:'Categorías de proyectos', closeLabel:'Cerrar proyecto', navProjects:'Proyectos', navAbout:'Sobre mí',
+    skip:'Saltar al contenido', navLabel:'Navegación principal', languageLabel:'Idioma', filterLabel:'Categorías de proyectos', closeLabel:'Cerrar proyecto', navProjects:'Proyectos', navAbout:'Sobre mí', portraitAlt:'Retrato ilustrado de Alejandro Gamboa Ortiz',
     eyebrow:'GEOCIENCIAS · INGENIERÍA · DATOS', greeting:'Hola, soy Alejandro.', heroOne:'Entender la Tierra', heroTwo:'a través de los datos.',
     heroIntro:'Estudiante de Ingeniería Geológica que explora el subsuelo, el agua y la atmósfera mediante observaciones de campo, modelación y análisis de datos.', seeProjects:'Explorar proyectos',
     selected:'TRABAJOS DESTACADOS', projectsTitle:'Proyectos', projectsIntro:'De las mediciones de campo a los modelos: una selección de trabajos en geofísica, hidrología y análisis ambiental.', all:'Todos', geophysics:'Geofísica', water:'Hidrología y clima',

@@ -18,8 +18,9 @@ const language=['en','es'].map(lang=>{const e=new Element('button');e.dataset.la
 const filters=['all','geophysics','water'].map(filter=>{const e=new Element('button');e.dataset.filter=filter;return e});
 const staticText=['heroOne','heroTwo','projectsTitle'].map(key=>{const e=new Element();e.dataset.i18n=key;return e});
 const staticAria=['navLabel','filterLabel'].map(key=>{const e=new Element();e.dataset.aria=key;return e});
+const portrait=new Element('img');portrait.dataset.alt='portraitAlt';
 const singles={'#project-grid':grid,'#case-dialog':dialog,'#case-content':detail,'.dialog-close':close,'#cv-link':cv};
-const lists={'[data-lang]':language,'[data-filter]':filters,'[data-i18n]':staticText,'[data-aria]':staticAria};
+const lists={'[data-lang]':language,'[data-filter]':filters,'[data-i18n]':staticText,'[data-aria]':staticAria,'[data-alt]':[portrait]};
 const storage={};
 const ctx=vm.createContext({
   URL,URLSearchParams,location:{href:'https://agamboa0.github.io/',search:''},
@@ -32,9 +33,11 @@ vm.runInContext(fs.readFileSync('app.js','utf8'),ctx);
 assert.equal(grid.children.length,4,'all four projects shown');
 assert.equal(ctx.document.documentElement.lang,'en');
 assert.equal(cv.href,'assets/CV_EN.pdf');
+assert.equal(portrait.attrs.alt,'Illustrated portrait of Alejandro Gamboa Ortiz');
 language[1].click();
 assert.equal(ctx.document.documentElement.lang,'es');
 assert.equal(cv.href,'assets/CV_ES.pdf');
+assert.equal(portrait.attrs.alt,'Retrato ilustrado de Alejandro Gamboa Ortiz');
 assert.equal(storage['ago-portfolio-language'],'es');
 assert.equal(staticText[2].textContent,'Proyectos');
 filters[1].click();assert.equal(grid.children.length,2,'geophysics filter');
@@ -51,4 +54,6 @@ for (const [lang,content] of Object.entries(ctx.allContent)) {
   }
 }
 for(const lang of ['ES','EN'])assert.ok(fs.existsSync(`assets/CV_${lang}.pdf`));
+assert.ok(fs.existsSync('assets/alejandro-watercolor.webp'));
+assert.ok(fs.statSync('assets/github-avatar.jpg').size<1000000);
 console.log('PASS: bilingual content, 4 projects, category filters, case dialog, CV mapping and assets.');
