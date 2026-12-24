@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#22636c" viewBox="0 0 236 108" aria-hidden="true" fill="none" stroke="currentColor">
+<defs><g id="dial"><circle r="43"/><path d="M-43 0H43M0-43V43" opacity=".32"/></g></defs>
+<g transform="translate(49 54)"><use href="#dial"/><path d="M0 0L36 23M0 0L-25 35M0 0L-40-16M0 0L15-40M0 0L42-8M0 0L8 42" opacity=".74" stroke-width="2"/></g>
+<path d="M104 54H132M125 47L132 54L125 61" stroke-width="2"/>
+<g transform="translate(187 54)"><use href="#dial"/><path d="M0 0L-10-42M0 0L1-43M0 0L7-42M0 0L-18-39M0 0L-6-43M0 0L-14-41" opacity=".74" stroke-width="2"/><path d="M0 0L-7-41" stroke="#af5320" stroke-width="4"/></g>
+</svg>

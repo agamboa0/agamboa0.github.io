@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://agamboa0.github.io/masw-lab/">
+  <meta property="og:url" content="https://agamboa0.github.io/masw-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MASW Lab · Alejandro Gamboa Ortiz">
+  <meta property="og:description" content="Explore Rayleigh-wave dispersion and compare two shear-wave velocity profiles in an interactive synthetic experiment. English and Spanish.">
+  <meta name="description" content="An interactive synthetic experiment in multichannel analysis of surface waves.">
+  <title>MASW Lab · Alejandro Gamboa Ortiz</title>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="synthetic-data.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-text="skip">Skip to content</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="wordmark" href="#top" aria-label="MASW Lab">MASW<span> / </span>LAB</a>
+      <a id="back" class="preview" href="../index.html?lang=en#projects">← Projects</a>
+      <div class="languages" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div id="top" class="hero">
+      <div class="shell hero-inner">
+        <div>
+          <p class="eyebrow" data-text="eyebrow">Applied geophysics / Undergraduate research</p>
+          <h1 data-text="headline">From seismic records to shear-wave velocity</h1>
+          <p class="intro" data-text="intro"></p>
+          <a class="primary" href="#record" data-text="start">Explore the experiment ↓</a>
+        </div>
+        <aside class="bench" aria-labelledby="bench-title">
+          <p id="bench-title" class="eyebrow" data-text="benchmark">Synthetic benchmark</p>
+          <dl>
+            <div><dt>24</dt><dd data-text="receivers">geophones</dd></div>
+            <div><dt>4</dt><dd data-text="shots">simulated shots</dd></div>
+            <div><dt>72</dt><dd data-text="picks">dispersion picks</dd></div>
+          </dl>
+          <p class="byline">Alejandro Gamboa Ortiz</p>
+        </aside>
+      </div>
+    </div>
+    <noscript><p class="shell">Enable JavaScript to explore the experiment. Activa JavaScript para explorar el experimento.</p></noscript>
+    <nav class="shell step-nav" aria-label="Experiment" id="step-nav">
+      <a href="#record"><span>01</span> <span data-text="nav1">Record</span></a>
+      <a href="#dispersion"><span>02</span> <span data-text="nav2">Dispersion</span></a>
+      <a href="#models"><span>03</span> <span data-text="nav3">Inversion</span></a>
+    </nav>
+    <section class="shell step" id="record">
+      <p class="eyebrow" data-text="step1">01 / Record</p>
+      <h2 data-text="recordTitle"></h2>
+      <p class="section-copy" data-text="recordText"></p>
+      <figure class="panel schematic">
+        <div class="panel-header">
+          <h3 data-text="layout">Source and receiver array</h3>
+          <button id="play" type="button" class="secondary" data-text="play">Play schematic</button>
+        </div>
+        <svg id="survey" viewBox="0 0 640 120" role="img"></svg>
+        <figcaption data-text="layoutCaption"></figcaption>
+      </figure>
+      <figure class="panel">
+        <h3 data-text="gather">Prepared shot stack</h3>
+        <svg class="plot" id="record-plot" role="img"></svg>
+        <figcaption data-text="recordCaption"></figcaption>
+      </figure>
+    </section>
+    <section class="shell step" id="dispersion">
+      <p class="eyebrow" data-text="step2">02 / Dispersion</p>
+      <h2 data-text="dispTitle"></h2>
+      <p class="section-copy" data-text="dispText"></p>
+      <figure class="panel">
+        <div class="panel-header">
+          <h3 data-text="imageTitle"></h3>
+          <label class="check"><input id="show-picks" type="checkbox" checked> <span data-text="showPicks"></span></label>
+        </div>
+        <svg class="plot" id="dispersion-plot" role="img"></svg>
+        <figcaption data-text="dispCaption"></figcaption>
+      </figure>
+      <div class="panel phase-panel">
+        <div>
+          <p class="eyebrow" data-text="experiment"></p>
+          <h3 data-text="phaseTitle"></h3>
+          <p data-text="phaseText"></p>
+          <div class="slider-row"><label for="frequency" data-text="frequency"></label> <output id="frequency-out" for="frequency"></output></div>
+          <input type="range" id="frequency" min="0" step="1">
+          <div class="slider-row"><label for="velocity" data-text="trial"></label> <output id="velocity-out" for="velocity"></output></div>
+          <input type="range" id="velocity" min="100" max="650" step="1" value="200">
+          <div class="readout"><span data-text="score"></span> <output id="coherence-out" for="velocity frequency"></output></div>
+          <button id="align" class="secondary" type="button" data-text="tryPeak"></button>
+        </div>
+        <figure class="phase-figure">
+          <svg id="phase-plot" viewBox="0 0 260 230" role="img"></svg>
+          <figcaption data-text="phaseCaption"></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="shell step" id="models">
+      <p class="eyebrow" data-text="step3">03 / Inversion</p>
+      <h2 data-text="invTitle"></h2>
+      <p class="section-copy" data-text="invText"></p>
+      <div class="model-grid" aria-label="Inversion models">
+        <div class="model three"><h3 data-text="three"></h3><strong id="three-error"></strong><p data-text="threeStatus"></p></div>
+        <div class="model two"><h3 data-text="two"></h3><strong id="two-error"></strong><p data-text="twoStatus"></p></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h3 data-text="compare"></h3>
+          <label class="check"><input id="show-reference" type="checkbox" checked> <span data-text="showReference"></span></label>
+        </div>
+        <div class="plot-pair">
+          <figure><svg class="plot" id="fit-plot" role="img"></svg><figcaption data-text="fitCaption"></figcaption></figure>
+          <figure><svg class="plot" id="model-plot" role="img"></svg><figcaption data-text="profileCaption"></figcaption></figure>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><i class="dot"></i><span data-text="legendPicks"></span></li>
+          <li><i class="line solid"></i><span data-text="three"></span></li>
+          <li><i class="line dashed"></i><span data-text="two"></span></li>
+          <li id="reference-key"><i class="line dotted"></i><span data-text="knownModel"></span></li>
+        </ul>
+      </div>
+      <aside class="takeaway">
+        <h3 data-text="takeawayTitle"></h3><p data-text="takeaway"></p>
+      </aside>
+    </section>
+    <footer class="footer">
+      <div class="shell">
+        <p data-text="method"></p>
+        <p><span data-text="citation"></span> <a href="https://doi.org/10.3390/geosciences10080322">Ólafsdóttir et al. (2020), Fig. 13</a>.</p>
+        <p class="credit">Alejandro Gamboa Ortiz · MASW Lab</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
