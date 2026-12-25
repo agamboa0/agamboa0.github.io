@@ -22,6 +22,7 @@ const portrait=new Element('img');portrait.dataset.alt='portraitAlt';
 const singles={'#project-grid':grid,'#case-dialog':dialog,'#case-content':detail,'.dialog-close':close,'#cv-link':cv};
 const lists={'[data-lang]':language,'[data-filter]':filters,'[data-i18n]':staticText,'[data-aria]':staticAria,'[data-alt]':[portrait]};
 const storage={};
+const labLink=()=>grid.children.find(c=>c.children[1].children[3].tag==='a')?.children[1].children[3];
 const ctx=vm.createContext({
   URL,URLSearchParams,location:{href:'https://agamboa0.github.io/',search:''},
   history:{replaceState(_state,_title,url){ctx.location.href=url.toString();ctx.location.search=url.search}},
@@ -30,7 +31,9 @@ const ctx=vm.createContext({
 });
 vm.runInContext(fs.readFileSync('content.js','utf8')+'\n;globalThis.allContent=CONTENT;',ctx);
 vm.runInContext(fs.readFileSync('app.js','utf8'),ctx);
-assert.equal(grid.children.length,4,'all four projects shown');
+assert.equal(grid.children.length,5,'all five projects shown');
+assert.equal(labLink().href,'masw-lab/index.html?lang=en');
+assert.ok(fs.existsSync('masw-lab/index.html'));
 assert.equal(ctx.document.documentElement.lang,'en');
 assert.equal(cv.href,'assets/CV_EN.pdf');
 assert.equal(portrait.attrs.alt,'Illustrated portrait of Alejandro Gamboa Ortiz');
@@ -46,15 +49,19 @@ assert.equal(staticText[3].textContent,'Contacto');
 assert.equal(staticText[4].textContent,'Hablemos');
 assert.match(staticText[6].textContent,/computación científica asistida por IA/);
 assert.match(staticText[7].textContent,/inteligencia artificial, el aprendizaje automático/);
-filters[1].click();assert.equal(grid.children.length,2,'geophysics filter');
+filters[1].click();assert.equal(grid.children.length,3,'geophysics filter');
+assert.equal(labLink().href,'masw-lab/index.html?lang=es');
+assert.equal(labLink().tag,'a');
 filters[2].click();assert.equal(grid.children.length,2,'hydrology filter');
-filters[0].click();assert.equal(grid.children.length,4,'all projects restored');
+assert.equal(labLink(),undefined);
+filters[0].click();assert.equal(grid.children.length,5,'all projects restored');
 grid.children[0].children[1].children[3].click();assert.equal(dialog.open,true,'project opens');
 assert.equal(detail.children[0].children[1].textContent,ctx.allContent.es.projects[0].title);
 close.click();assert.equal(dialog.open,false,'project closes');
 for (const [lang,content] of Object.entries(ctx.allContent)) {
-  assert.equal(content.projects.length,4);
+  assert.equal(content.projects.length,5);
   for(const project of content.projects){
+    if(project.demo){assert.ok(fs.existsSync(project.thumb)&&fs.existsSync(project.demo));continue;}
     assert.ok(project.question&&project.approach&&project.result&&project.limit,`${lang}/${project.id} content`);
     for(const asset of [project.thumb,...project.figures.map(figure=>figure[0])]) assert.ok(fs.existsSync(path.join('.',asset)),asset);
   }
@@ -66,4 +73,4 @@ const html=fs.readFileSync('index.html','utf8');
 assert.ok(html.includes('href="mailto:agamboao@unal.edu.co"'));
 assert.ok(html.includes('id="contact"'));
 assert.ok(fs.readFileSync('styles.css','utf8').includes('text-align:justify'));
-console.log('PASS: bilingual content, 4 projects, category filters, case dialog, CV mapping and assets.');
+console.log('PASS: bilingual content, 5 projects, category filters, case dialog, CV mapping and assets.');

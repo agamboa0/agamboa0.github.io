@@ -17,7 +17,9 @@
       const visual=document.createElement('div');visual.className='project-image';
       const img=document.createElement('img');img.src=p.thumb;img.alt=p.alt;img.loading='lazy';visual.append(img);
       const body=document.createElement('div');body.className='card-body';
-      const button=textNode('button',t.open);button.type='button';button.setAttribute('aria-label',`${t.open}: ${p.title}`);button.addEventListener('click',()=>openCase(p.id));
+      const button=textNode(p.demo?'a':'button',p.demo?t.labOpen:t.open);
+      if(p.demo) button.href=p.demo+'?lang='+lang;
+      else {button.type='button';button.setAttribute('aria-label',t.open+': '+p.title);button.addEventListener('click',()=>openCase(p.id));}
       body.append(textNode('span',p.label,'card-category'),textNode('h3',p.title),textNode('p',p.summary),button);card.append(visual,body);grid.append(card);
     });
   }
