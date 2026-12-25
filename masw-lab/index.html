@@ -1,140 +1,59 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="canonical" href="https://agamboa0.github.io/masw-lab/">
-  <meta property="og:url" content="https://agamboa0.github.io/masw-lab/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MASW Lab · Alejandro Gamboa Ortiz">
-  <meta property="og:description" content="Explore Rayleigh-wave dispersion and compare two shear-wave velocity profiles in an interactive synthetic experiment. English and Spanish.">
-  <meta name="description" content="An interactive synthetic experiment in multichannel analysis of surface waves.">
-  <title>MASW Lab · Alejandro Gamboa Ortiz</title>
-  <link rel="stylesheet" href="lab.css">
-  <script defer src="synthetic-data.js"></script>
-  <script defer src="lab.js"></script>
-</head>
-<body>
-  <a class="skip" href="#main" data-text="skip">Skip to content</a>
-  <header class="mast">
-    <div class="shell mast-inner">
-      <a class="wordmark" href="#top" aria-label="MASW Lab">MASW<span> / </span>LAB</a>
-      <a id="back" class="preview" href="../index.html?lang=en#projects">← Projects</a>
-      <div class="languages" role="group" aria-label="Language">
-        <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
-        <button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
-      </div>
-    </div>
-  </header>
-  <main id="main">
-    <div id="top" class="hero">
-      <div class="shell hero-inner">
-        <div>
-          <p class="eyebrow" data-text="eyebrow">Applied geophysics / Undergraduate research</p>
-          <h1 data-text="headline">From seismic records to shear-wave velocity</h1>
-          <p class="intro" data-text="intro"></p>
-          <a class="primary" href="#record" data-text="start">Explore the experiment ↓</a>
-        </div>
-        <aside class="bench" aria-labelledby="bench-title">
-          <p id="bench-title" class="eyebrow" data-text="benchmark">Synthetic benchmark</p>
-          <dl>
-            <div><dt>24</dt><dd data-text="receivers">geophones</dd></div>
-            <div><dt>4</dt><dd data-text="shots">simulated shots</dd></div>
-            <div><dt>72</dt><dd data-text="picks">dispersion picks</dd></div>
-          </dl>
-          <p class="byline">Alejandro Gamboa Ortiz</p>
-        </aside>
-      </div>
-    </div>
-    <noscript><p class="shell">Enable JavaScript to explore the experiment. Activa JavaScript para explorar el experimento.</p></noscript>
-    <nav class="shell step-nav" aria-label="Experiment" id="step-nav">
-      <a href="#record"><span>01</span> <span data-text="nav1">Record</span></a>
-      <a href="#dispersion"><span>02</span> <span data-text="nav2">Dispersion</span></a>
-      <a href="#models"><span>03</span> <span data-text="nav3">Inversion</span></a>
-    </nav>
-    <section class="shell step" id="record">
-      <p class="eyebrow" data-text="step1">01 / Record</p>
-      <h2 data-text="recordTitle"></h2>
-      <p class="section-copy" data-text="recordText"></p>
-      <figure class="panel schematic">
-        <div class="panel-header">
-          <h3 data-text="layout">Source and receiver array</h3>
-          <button id="play" type="button" class="secondary" data-text="play">Play schematic</button>
-        </div>
-        <svg id="survey" viewBox="0 0 640 120" role="img"></svg>
-        <figcaption data-text="layoutCaption"></figcaption>
-      </figure>
-      <figure class="panel">
-        <h3 data-text="gather">Prepared shot stack</h3>
-        <svg class="plot" id="record-plot" role="img"></svg>
-        <figcaption data-text="recordCaption"></figcaption>
-      </figure>
-    </section>
-    <section class="shell step" id="dispersion">
-      <p class="eyebrow" data-text="step2">02 / Dispersion</p>
-      <h2 data-text="dispTitle"></h2>
-      <p class="section-copy" data-text="dispText"></p>
-      <figure class="panel">
-        <div class="panel-header">
-          <h3 data-text="imageTitle"></h3>
-          <label class="check"><input id="show-picks" type="checkbox" checked> <span data-text="showPicks"></span></label>
-        </div>
-        <svg class="plot" id="dispersion-plot" role="img"></svg>
-        <figcaption data-text="dispCaption"></figcaption>
-      </figure>
-      <div class="panel phase-panel">
-        <div>
-          <p class="eyebrow" data-text="experiment"></p>
-          <h3 data-text="phaseTitle"></h3>
-          <p data-text="phaseText"></p>
-          <div class="slider-row"><label for="frequency" data-text="frequency"></label> <output id="frequency-out" for="frequency"></output></div>
-          <input type="range" id="frequency" min="0" step="1">
-          <div class="slider-row"><label for="velocity" data-text="trial"></label> <output id="velocity-out" for="velocity"></output></div>
-          <input type="range" id="velocity" min="100" max="650" step="1" value="200">
-          <div class="readout"><span data-text="score"></span> <output id="coherence-out" for="velocity frequency"></output></div>
-          <button id="align" class="secondary" type="button" data-text="tryPeak"></button>
-        </div>
-        <figure class="phase-figure">
-          <svg id="phase-plot" viewBox="0 0 260 230" role="img"></svg>
-          <figcaption data-text="phaseCaption"></figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="shell step" id="models">
-      <p class="eyebrow" data-text="step3">03 / Inversion</p>
-      <h2 data-text="invTitle"></h2>
-      <p class="section-copy" data-text="invText"></p>
-      <div class="model-grid" aria-label="Inversion models">
-        <div class="model three"><h3 data-text="three"></h3><strong id="three-error"></strong><p data-text="threeStatus"></p></div>
-        <div class="model two"><h3 data-text="two"></h3><strong id="two-error"></strong><p data-text="twoStatus"></p></div>
-      </div>
-      <div class="panel">
-        <div class="panel-header">
-          <h3 data-text="compare"></h3>
-          <label class="check"><input id="show-reference" type="checkbox" checked> <span data-text="showReference"></span></label>
-        </div>
-        <div class="plot-pair">
-          <figure><svg class="plot" id="fit-plot" role="img"></svg><figcaption data-text="fitCaption"></figcaption></figure>
-          <figure><svg class="plot" id="model-plot" role="img"></svg><figcaption data-text="profileCaption"></figcaption></figure>
-        </div>
-        <ul class="legend" aria-label="Legend">
-          <li><i class="dot"></i><span data-text="legendPicks"></span></li>
-          <li><i class="line solid"></i><span data-text="three"></span></li>
-          <li><i class="line dashed"></i><span data-text="two"></span></li>
-          <li id="reference-key"><i class="line dotted"></i><span data-text="knownModel"></span></li>
-        </ul>
-      </div>
-      <aside class="takeaway">
-        <h3 data-text="takeawayTitle"></h3><p data-text="takeaway"></p>
-      </aside>
-    </section>
-    <footer class="footer">
-      <div class="shell">
-        <p data-text="method"></p>
-        <p><span data-text="citation"></span> <a href="https://doi.org/10.3390/geosciences10080322">Ólafsdóttir et al. (2020), Fig. 13</a>.</p>
-        <p class="credit">Alejandro Gamboa Ortiz · MASW Lab</p>
-      </div>
-    </footer>
-  </main>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MASW Lab · Alejandro Gamboa Ortiz</title>
+<meta name="description" content="From active surface-wave records to shear-wave profiles: field inversion and a synthetic recovery test.">
+<link rel="stylesheet" href="case.css?v=poster">
+<script src="models.js" defer></script>
+<script src="case.js?v=poster" defer></script>
+<header><nav><a id="back" href="../index.html#projects">← <span data-en="Projects" data-es="Proyectos"></span></a><strong>MASW Lab</strong><button lang="en" id="en">EN</button><button lang="es" id="es">ES</button></nav></header>
+<main>
+<div class="hero">
+<small data-en="Applied geophysics   /   Undergraduate research" data-es="Geofísica aplicada   /   Trabajo de grado"></small>
+<h1 data-en="Can five dispersion picks resolve a velocity profile?" data-es="¿Bastan cinco puntos de dispersión para definir un perfil de velocidad?"></h1>
+<p data-en="Four models reproduce the same Rayleigh-wave observations with nearly identical errors. Their shear-wave velocities agree near the surface but diverge at depth." data-es="Cuatro modelos reproducen las mismas observaciones de ondas de Rayleigh con errores casi idénticos. Las velocidades de onda de corte coinciden cerca de la superficie y difieren en profundidad."></p>
+<p class="by">Alejandro Gamboa Ortiz &nbsp; / &nbsp; Python · MASW · Rayleigh</p>
+</div>
+<section>
+<small data-en="01   /   Field record" data-es="01   /   Registro de campo"></small>
+<h2 data-en="Check the signals before stacking" data-es="Revisar las señales antes de apilarlas"></h2>
+<p data-en="I checked the timing, receiver positions and continuity of 24 traces spaced 2.5 m apart. The example shows one shot from 1 m before the first geophone, recorded at 1 ms intervals." data-es="Revisé los tiempos, las posiciones y la continuidad de las 24 trazas, con geófonos separados 2,5 m. La figura muestra un disparo a 1 m del primer geófono, con un intervalo de muestreo de 1 ms."></p>
+<figure><a class="zoom" href="gather.png" target="_blank" rel="noopener"><img src="gather.png" alt="Shot gather / Registro multicanal"></a><figcaption data-en="Left: normalized amplitudes. Right: each trace is scaled separately to check timing and continuity, not relative strength. Open any figure at full resolution." data-es="Izquierda: amplitudes normalizadas. Derecha: cada traza se escala por separado para revisar tiempos y continuidad, no para comparar amplitudes. Pulsa cualquier figura de campo para ampliarla."></figcaption></figure>
+</section>
+<section>
+<small data-en="02   /   Dispersion" data-es="02   /   Dispersión"></small>
+<h2 data-en="Follow the ridge across three source positions" data-es="Seguir la cresta en tres posiciones de la fuente"></h2>
+<p data-en="I stacked 16 shots per source position and used phase shifting to map energy by frequency and phase velocity. I retained five points between 18 and 35 Hz supported by all three images. I treated these picks as the fundamental Rayleigh mode, an assumption that still needs independent verification." data-es="Apilé 16 disparos por posición de fuente y apliqué el método de desplazamiento de fase para obtener las imágenes de dispersión. Seleccioné cinco puntos entre 18 y 35 Hz con respaldo en las tres imágenes. Para invertirlos asumí que pertenecen al modo fundamental de Rayleigh, una hipótesis pendiente de verificación independiente."></p>
+<figure><a class="zoom" href="audit.png" target="_blank" rel="noopener"><img src="audit.png" alt="Dispersion / Dispersión"></a><figcaption data-en="The average and three source positions share a coherence scale. Numbers above the picks count supporting sources, not modes." data-es="La media y las tres posiciones de fuente comparten una escala de coherencia. Los números sobre los puntos indican cuántas fuentes los respaldan, no el número de modos."></figcaption></figure>
+</section>
+<section id="compare">
+<small data-en="03   /   Inversion" data-es="03   /   Inversión"></small>
+<h2 data-en="How closely do the models fit the observations?" data-es="¿Qué tan bien ajustan los modelos las observaciones?"></h2>
+<p data-en="I ran 100 one-dimensional inversions for each model with 3 to 6 layers, including the half-space. The four best-fit curves almost overlap at the five frequencies." data-es="Ejecuté 100 inversiones unidimensionales por cada modelo de 3 a 6 capas, contando el semiespacio. Las cuatro curvas de mejor ajuste casi se superponen en las cinco frecuencias."></p>
+<figure><a class="zoom" href="fit.png" target="_blank" rel="noopener"><img src="fit.png" alt="Dispersion fits / Ajustes de dispersión"></a><figcaption data-en="Green points: field picks with assigned uncertainties of ±10 m/s. Thin lines show the accepted models; squares mark the best fit for each layer count." data-es="Los puntos verdes representan las observaciones con incertidumbres asignadas de ±10 m/s. Las líneas finas representan los modelos aceptados y los cuadrados señalan el mejor ajuste de cada grupo."></figcaption></figure>
+</section>
+<section>
+<small data-en="04   /   Interpretation" data-es="04   /   Interpretación"></small>
+<h2 data-en="Similar fits, different velocity profiles" data-es="Ajustes similares, perfiles distintos"></h2>
+<p data-en="The best models place the first interface between 3.9 and 4.4 m. Deeper interfaces change with the layer count and need independent geological evidence." data-es="Los mejores modelos sitúan la primera interfaz entre 3,9 y 4,4 m. Las interfaces más profundas cambian según el número de capas y requieren evidencia geológica independiente."></p>
+<figure><a class="zoom" href="profiles.png" target="_blank" rel="noopener"><img src="profiles.png" alt="Velocity profiles / Perfiles de velocidad"></a><figcaption data-en="The shaded range shows the 10th to 90th percentiles of accepted profiles, not a confidence interval. The columns below show the best-fitting models." data-es="El sombreado abarca los percentiles 10 a 90 de los perfiles aceptados, no un intervalo de confianza. Las columnas inferiores muestran los modelos de mejor ajuste."></figcaption></figure>
+<aside data-en="At 18 m depth, the three-layer model gives 252 m/s and the four-layer model gives 517 m/s. Their RMS errors differ by only 0.024 m/s. The five picks alone cannot settle which deep profile is correct." data-es="A 18 m de profundidad, el modelo de tres capas da 252 m/s y el de cuatro, 517 m/s. Sus errores RMS difieren apenas en 0,024 m/s. Los cinco puntos no bastan para decidir cuál de los dos perfiles representa mejor el subsuelo a esa profundidad."></aside>
+</section>
+<section>
+<small data-en="05   /   Independent synthetic test" data-es="05   /   Prueba sintética independiente"></small>
+<h2 data-en="How much of the known profile can we recover?" data-es="¿Cuánto del perfil conocido podemos recuperar?"></h2>
+<p data-en="For the manual, I tested the Python workflow on a separate synthetic record with 24 receivers at 1 m spacing. I inverted 72 fundamental-mode picks from 15.1 to 49.8 Hz. Reveal the model used to generate the record and compare the interfaces and velocities." data-es="Para el manual probé el flujo de trabajo en Python con un registro sintético independiente de 24 receptores separados 1 m. Invertí 72 puntos del modo fundamental entre 15,1 y 49,8 Hz. Revela el modelo con el que se generó el registro y compara las interfaces y las velocidades."></p>
+<div class="panel pair">
+<figure><svg id="synthetic" role="img"></svg></figure>
+<div class="answer">
+<div class="key"><span data-en="Recovered" data-es="Recuperado"></span><span id="ref" hidden data-en="Known model" data-es="Modelo conocido"></span></div>
+<button id="reveal" aria-expanded="false" aria-controls="truth"></button>
+<p data-en="The three-unit run reached an RMSE of 0.39 m/s but stopped at the iteration limit without converging." data-es="La inversión de tres unidades obtuvo un error RMSE de 0,39 m/s, pero alcanzó el límite de iteraciones sin converger."></p>
+<div id="truth" hidden><h3 data-en="Interfaces at 4 and 12 m" data-es="Interfaces a 4 y 12 m"></h3><p data-en="The recovered boundaries are at 4.00 and 12.42 m. The half-space velocity is about 950 m/s instead of 700 m/s, an overestimate of 36% despite the small residual." data-es="Las interfaces recuperadas están a 4,00 y 12,42 m. La velocidad del semiespacio se estimó en unos 950 m/s frente a los 700 m/s reales del modelo sintético: una sobreestimación del 36 % pese al bajo error de ajuste."></p></div>
+</div></div>
+</section>
+<footer><p data-en="The field and synthetic examples use different datasets and inversion settings. Python computed the models in advance. The range of profiles shown is not a confidence interval." data-es="Los ejemplos de campo y sintético usan datos y configuraciones de inversión diferentes. Los modelos se calcularon previamente en Python. La variación de los perfiles no representa un intervalo de confianza."></p>
+<a href="https://doi.org/10.3390/geosciences10080322">Ólafsdóttir et al. (2020) · Fig. 13</a> · <a id="return" href="../index.html#projects"></a></footer>
+</main>
 </html>
