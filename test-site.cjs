@@ -55,8 +55,9 @@ assert.equal(labLink().tag,'a');
 filters[2].click();assert.equal(grid.children.length,2,'hydrology filter');
 assert.equal(labLink(),undefined);
 filters[0].click();assert.equal(grid.children.length,4,'all projects restored');
-grid.children[1].children[1].children[3].click();assert.equal(dialog.open,true,'project opens');
-assert.equal(detail.children[0].children[1].textContent,ctx.allContent.es.projects[1].title);
+assert.equal(grid.children[1].children[1].children[3].href,'ert/index.html?lang=es');
+grid.children[2].children[1].children[3].click();assert.equal(dialog.open,true,'project opens');
+assert.equal(detail.children[0].children[1].textContent,ctx.allContent.es.projects[2].title);
 close.click();assert.equal(dialog.open,false,'project closes');
 for (const [lang,content] of Object.entries(ctx.allContent)) {
   assert.equal(content.projects.length,4);
@@ -73,4 +74,3 @@ const html=fs.readFileSync('index.html','utf8');
 assert.ok(html.includes('href="mailto:agamboao@unal.edu.co"'));
 assert.ok(html.includes('id="contact"'));
 assert.ok(fs.readFileSync('styles.css','utf8').includes('text-align:justify'));
-console.log('PASS: bilingual content, 4 projects, category filters, case dialog, CV mapping and assets.');

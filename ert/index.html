@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D ERT · Alejandro Gamboa Ortiz</title>
+<meta name="description" content="Field resistivity imaging with two arrays, four regularization settings and an independent synthetic test.">
+<link rel="stylesheet" href="ert.css">
+<script src="metrics.js" defer></script>
+<script src="ert.js" defer></script>
+<header><nav><a id="back" href="../index.html#projects">← <span data-en="Projects" data-es="Proyectos"></span></a><strong>ERT / 2D</strong><button id="en" lang="en">EN</button><button id="es" lang="es">ES</button></nav></header>
+<main>
+<div class="hero">
+<small data-en="Applied geophysics   /   Electrical resistivity tomography" data-es="Geofísica aplicada   /   Tomografía de resistividad eléctrica"></small>
+<h1 data-en="Which resistivity contrasts persist across arrays?" data-es="¿Qué contrastes de resistividad se repiten en ambos arreglos?"></h1>
+<p data-en="Two arrays image a resistive zone between 80 and 160 m along a 400 m line. Farther along the profile, they disagree on how the anomalies connect. I tested how much of that pattern depends on the inversion settings." data-es="Dos arreglos muestran una zona resistiva entre los 80 y 160 m de un perfil de 400 m. Más adelante, los modelos difieren en la continuidad de las anomalías. Evalué cuánto cambia ese patrón al modificar los parámetros de inversión."></p>
+<p class="by">Alejandro Gamboa Ortiz &nbsp; / &nbsp; Python · pyGIMLi · ERT</p>
+</div>
+<section>
+<small data-en="01   /   Acquisition geometry" data-es="01   /   Geometría de adquisición"></small>
+<h2 data-en="Two ways to sample the same line" data-es="Dos formas de medir sobre una misma línea"></h2>
+<p data-en="I helped set up the equipment in the field. I then processed the data in Python, checked the measurements and ran the 2D inversions with topography in pyGIMLi." data-es="En campo apoyé el montaje de los equipos. Después procesé los datos en Python, revisé la calidad de las mediciones y ejecuté las inversiones 2D con topografía en pyGIMLi."></p>
+<figure><a class="zoom" href="arrays.png" target="_blank" rel="noopener"><img src="arrays.png" alt="Wenner / Gradient"></a>
+<figcaption data-en="A and B inject and return current; M and N measure the potential difference. Wenner uses equal spacings. In the gradient array, the potential pair moves between the current electrodes. Schematic, not to field scale." data-es="A y B forman el circuito de corriente; M y N miden la diferencia de potencial. En Wenner, los electrodos son equidistantes. En gradiente, el par de potencial se desplaza entre los electrodos de corriente. Esquema ilustrativo, sin escala de campo."></figcaption></figure>
+</section>
+<section>
+<small data-en="02   /   Quality control" data-es="02   /   Control de calidad"></small>
+<h2 data-en="Which measurements should carry less weight?" data-es="¿Qué mediciones deberían pesar menos?"></h2>
+<p data-en="I checked electrode geometry and screened apparent resistivities for extreme values. I retained all 1,087 measurements, assigning a 10% relative error to the 39 flagged readings and 3% to the rest. These are assumed weights, not measured equipment errors." data-es="Verifiqué la geometría de los electrodos y revisé los valores extremos de resistividad aparente. Conservé las 1.087 mediciones. Para reducir la influencia de las 39 señaladas, les asigné un error relativo del 10 % y al resto, del 3 %. Son valores de ponderación, no errores instrumentales medidos."></p>
+<figure><a class="zoom" href="quality.png" target="_blank" rel="noopener"><img src="quality.png" alt="Apparent resistivity / Resistividad aparente"></a>
+<figcaption data-en="I flagged 23 of 345 Wenner and 16 of 742 gradient readings. Overlapping readings are shown by their median. A cross marks any group with a flagged reading. The vertical axes show acquisition geometry, not actual depth. The gradient panel uses half the current-electrode separation (AB/2). Tap a figure to enlarge it." data-es="Marqué 23 de 345 mediciones Wenner y 16 de 742 en gradiente. Cuando coinciden varias lecturas, el color muestra la mediana y la cruz indica que al menos una se marcó para revisión. Los ejes verticales describen la geometría de adquisición, no la profundidad real. En gradiente se usa la mitad de la separación entre electrodos de corriente (AB/2). Toca una figura para ampliarla."></figcaption></figure>
+</section>
+<section id="compare">
+<small data-en="03   /   Field inversion" data-es="03   /   Inversión de campo"></small>
+<h2 data-en="Compare the same stretch of ground" data-es="Compara el mismo tramo en ambos modelos"></h2>
+<p data-en="I inverted the two arrays separately. Start at λ = 10 and compare the yellow zone near 150 m with the features between 200 and 250 m. Switch λ to change the penalty on model roughness while keeping the vertical weight at 0.30." data-es="Invertí cada arreglo por separado. Empieza con λ = 10 y compara la zona amarilla cerca de los 150 m con los contrastes entre 200 y 250 m. Cambia λ para variar la penalización de la rugosidad del modelo, con el peso vertical fijo en 0,30."></p>
+<div class="panel">
+<div class="controls" role="group" aria-label="Regularización / Regularization">
+<button value="5">λ = 5</button><button value="10" aria-pressed="true">λ = 10</button><button value="20">λ = 20</button><button value="40">λ = 40</button>
+</div>
+<div id="metric" role="status"></div>
+<figure><a class="zoom" id="model-link" href="model-10.png" target="_blank" rel="noopener"><img id="model" src="model-10.png" alt="Wenner / Gradient"></a>
+<figcaption data-en="Shared logarithmic scale, 100–10,000 Ω m. Each panel measures depth from its own highest surface point. The sections interpolate cell centers; vertical exaggeration and the plotted bottom do not establish dip or investigation depth." data-es="Escala logarítmica común de 100 a 10.000 Ω·m. Cada panel mide la profundidad desde su propio punto topográfico más alto. Las secciones interpolan los centros de las celdas. La exageración vertical impide medir buzamientos y el fondo dibujado no indica la profundidad de investigación."></figcaption></figure>
+</div>
+<aside data-en="At λ = 10, both models show a resistive zone from 80 to 160 m. Between 200 and 250 m, gradient separates shallow resistive highs from a deeper feature more clearly than Wenner. Resistivity alone cannot identify the material or establish a geological contact." data-es="Con λ = 10, ambos modelos muestran una zona resistiva entre 80 y 160 m. Entre 200 y 250 m, el gradiente separa con mayor claridad los máximos resistivos someros de una zona resistiva más profunda. La resistividad por sí sola no permite identificar el material ni establecer un contacto geológico."></aside>
+</section>
+<section id="fit">
+<small data-en="04   /   Fit and sensitivity" data-es="04   /   Ajuste y sensibilidad"></small>
+<h2 data-en="How well does each model reproduce the data?" data-es="¿Qué tan bien reproduce cada modelo los datos?"></h2>
+<p data-en="The diagonal represents a perfect match. The points below it are underpredictions. The plots follow your selection above; the table compares all eight saved inversions." data-es="La diagonal representa el ajuste perfecto. Los puntos por debajo indican que el modelo subestima la medición. Las gráficas siguen tu selección anterior y la tabla compara las ocho inversiones guardadas."></p>
+<figure><a class="zoom" id="fit-link" href="fit-10.png" target="_blank" rel="noopener"><img id="response" src="fit-10.png" alt="Observed vs predicted / Observado frente a calculado"></a>
+<figcaption id="fit-title"></figcaption></figure>
+<div class="panel"><table><caption data-en="Relative RMS error (%)" data-es="Error RMS relativo (%)"></caption><thead><tr><th scope="col">λ</th><th scope="col">Wenner</th><th scope="col" data-en="Gradient" data-es="Gradiente"></th></tr></thead><tbody id="scores"></tbody></table>
+<a href="#compare" data-en="↑ Change λ and compare sections" data-es="↑ Cambiar λ y comparar las secciones"></a>
+<p data-en="I chose λ = 10 as a reference because it gave the lowest relative RMS for both arrays among the four settings tested. The smaller gradient residual does not imply better resolution: the arrays sample different volumes with different numbers of readings." data-es="Elegí λ = 10 como referencia porque produjo el menor RMS relativo en ambos arreglos entre los cuatro valores ensayados. El menor error del gradiente no demuestra mayor resolución: los arreglos muestrean volúmenes distintos con diferente número de mediciones."></p>
+<details><summary data-en="How I checked the fit" data-es="Cómo comprobé el ajuste"></summary><p data-en="I recalculated the relative RMS as 100 times the root mean square of (observed − predicted) / observed. Each observation counts equally in this diagnostic, unlike the weighted inversion. The selector loads stored results; it does not run a new inversion." data-es="Recalculé el RMS relativo multiplicando por 100 la raíz de la media de los cuadrados de (observado − calculado) / observado. En este diagnóstico todas las mediciones tienen el mismo peso, a diferencia de la inversión. El selector carga resultados guardados, no ejecuta una inversión nueva."></p></details></div>
+</section>
+<section id="synthetic">
+<small data-en="05   /   Independent synthetic example" data-es="05   /   Ejemplo sintético independiente"></small>
+<h2 data-en="How much contrast survives inversion?" data-es="¿Cuánto contraste se recupera en la inversión?"></h2>
+<p data-en="I placed a 25 Ω m conductor in a 100 Ω m background and simulated 63 Wenner measurements with 21 electrodes spaced 2 m apart. I added noise and inverted on a different mesh without specifying the outline of the body." data-es="Simulé 63 mediciones Wenner con 21 electrodos separados 2 m sobre un cuerpo conductor de 25 Ω·m en un medio de 100 Ω·m. Añadí ruido e invertí los datos en una malla distinta, sin indicarle al algoritmo la forma del cuerpo."></p>
+<figure><a class="zoom" href="synthetic.png" target="_blank" rel="noopener"><img src="synthetic.png" alt="Known and recovered resistivity / Resistividad conocida y recuperada"></a><figcaption data-en="Both sections use the same scale. The simulation and inversion share a solver. This example tests the workflow independently of the field survey, not the actual geology." data-es="Las dos secciones usan la misma escala. La simulación y la inversión comparten el mismo solucionador numérico. Esta prueba evalúa el procesamiento con datos independientes del estudio de campo, no valida la geología del perfil."></figcaption></figure>
+<aside data-en="The relative RMS is only 1.18%, yet the recovered conductor is more diffuse and less conductive than the original. A small data residual does not guarantee an accurate shape or resistivity." data-es="Aunque el RMS relativo es de solo 1,18 %, el conductor recuperado tiene bordes más difusos y es menos conductor que el original. Un error de ajuste bajo no garantiza que se recuperen la forma ni la resistividad reales."></aside>
+</section>
+<footer><p data-en="Field results shown in relative coordinates. Raw survey files are excluded." data-es="Resultados de campo en coordenadas relativas. Se excluyen los archivos originales de adquisición."></p><a href="https://doi.org/10.1016/j.cageo.2017.07.011">Rücker et al. (2017) · pyGIMLi</a> · <a id="return" href="../index.html#projects"></a></footer>
+</main>
+</html>
