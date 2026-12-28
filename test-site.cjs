@@ -73,11 +73,12 @@ for (const [lang,content] of Object.entries(ctx.allContent)) {
 const biloxiPage=fs.readFileSync('biloxi/index.html','utf8');
 assert.ok(biloxiPage.includes('data-en=')&&biloxiPage.includes('data-es='));
 assert.match(biloxiPage,/Rainfall–runoff modeling and model evaluation/);
-for(const asset of ['biloxi-basin.png','biloxi-rainfall-products.png','biloxi-event-response.png','biloxi-observed-simulated.png','biloxi-five-model-fdc.png','biloxi-five-model-tradeoffs.png','biloxi-seasonal-low-flow.png']){
+for(const asset of ['biloxi-basin.png','biloxi-rainfall-products.png','biloxi-event-response.png','biloxi-observed-simulated.png','biloxi-five-model-fdc.png','biloxi-five-model-tradeoffs.png','biloxi-seasonal-low-flow.png','biloxi-ml-error-diagnostic.png']){
   assert.ok(biloxiPage.includes(`../assets/${asset}`),asset);
   assert.ok(fs.existsSync(`assets/${asset}`),asset);
 }
 assert.ok(biloxiPage.includes('../assets/biloxi-seasonal-low-flow.png'));
+assert.equal((biloxiPage.match(/<figure>/g)||[]).length,9);
 assert.ok(fs.existsSync('assets/biloxi-seasonal-low-flow.png'));
 for(const lang of ['ES','EN'])assert.ok(fs.existsSync(`assets/CV_${lang}.pdf`));
 assert.ok(fs.existsSync('assets/alejandro-watercolor.webp'));
