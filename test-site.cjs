@@ -56,13 +56,13 @@ filters[2].click();assert.equal(grid.children.length,2,'hydrology filter');
 assert.ok(grid.children.some(c=>c.children[1].children[3].href==='biloxi/index.html?lang=es'));
 filters[0].click();assert.equal(grid.children.length,4,'all projects restored');
 assert.equal(grid.children[1].children[1].children[3].href,'ert/index.html?lang=es');
-grid.children[2].children[1].children[3].click();assert.equal(dialog.open,true,'project opens');
-assert.equal(detail.children[0].children[1].textContent,ctx.allContent.es.projects[2].title);
-close.click();assert.equal(dialog.open,false,'project closes');
+assert.equal(grid.children[2].children[1].children[3].href,'tucson/index.html?lang=es');
 for (const [lang,content] of Object.entries(ctx.allContent)) {
   assert.equal(content.projects.length,4);
   const biloxi=content.projects.find(project=>project.id==='biloxi');
+  const tucson=content.projects.find(project=>project.id==='tucson');
   assert.equal(biloxi.demo,'biloxi/index.html');
+  assert.equal(tucson.demo,'tucson/index.html');
   assert.match(biloxi.summary,/modelo|model/i);
   for(const project of content.projects){
     if(project.demo){assert.ok(fs.existsSync(project.thumb)&&fs.existsSync(project.demo));continue;}
@@ -80,6 +80,14 @@ for(const asset of ['biloxi-basin.png','biloxi-rainfall-products.png','biloxi-ev
 assert.ok(biloxiPage.includes('../assets/biloxi-seasonal-low-flow.png'));
 assert.equal((biloxiPage.match(/<figure>/g)||[]).length,9);
 assert.ok(fs.existsSync('assets/biloxi-seasonal-low-flow.png'));
+const tucsonPage=fs.readFileSync('tucson/index.html','utf8');
+assert.ok(tucsonPage.includes('data-en=')&&tucsonPage.includes('data-es='));
+assert.match(tucsonPage,/Sub-hourly rainfall analysis and satellite evaluation/);
+for(const asset of ['coverage.png','spatial_audit.png','month.png','daily_comparison.png','idf_uncertainty.png']){
+  assert.ok(tucsonPage.includes(`src="${asset}"`),asset);
+  assert.ok(fs.existsSync(`tucson/${asset}`),asset);
+}
+assert.equal((tucsonPage.match(/<figure/g)||[]).length,5);
 for(const lang of ['ES','EN'])assert.ok(fs.existsSync(`assets/CV_${lang}.pdf`));
 assert.ok(fs.existsSync('assets/alejandro-watercolor.webp'));
 assert.ok(fs.statSync('assets/github-avatar.jpg').size<1000000);

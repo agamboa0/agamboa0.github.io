@@ -17,10 +17,13 @@ selector; `?lang=es` or `?lang=en` sets the initial language.
 - `content.js` contains the translated project narratives and limitations.
 - `assets/` contains approved result figures and the current CVs. Published CVs
   contain the contact details visible in the documents.
+- `biloxi/` and `tucson/` are bilingual project pages linked from the home
+  cards. Tucson's interactive threshold counts and IDF readout use aggregate
+  results; its figures show processed comparisons, not raw time-series data.
 - Figures show processed results; raw field data are not included. Project
   descriptions retain technical caveats and external data attributions.
-- Project repositories are private as of the last check, so this site does not
-  link to them. Add links only after their visibility has been reviewed.
+- This site does not link to project repositories. Review each repository's
+  visibility and documentation before adding a link.
 - Deploy this directory as the root of a GitHub Pages repository. Do not publish
   the parent career-management folder, which contains private context.
 
