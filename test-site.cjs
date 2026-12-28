@@ -53,7 +53,7 @@ filters[1].click();assert.equal(grid.children.length,2,'geophysics filter');
 assert.equal(labLink().href,'masw-lab/index.html?lang=es');
 assert.equal(labLink().tag,'a');
 filters[2].click();assert.equal(grid.children.length,2,'hydrology filter');
-assert.equal(labLink(),undefined);
+assert.ok(grid.children.some(c=>c.children[1].children[3].href==='biloxi/index.html?lang=es'));
 filters[0].click();assert.equal(grid.children.length,4,'all projects restored');
 assert.equal(grid.children[1].children[1].children[3].href,'ert/index.html?lang=es');
 grid.children[2].children[1].children[3].click();assert.equal(dialog.open,true,'project opens');
@@ -61,12 +61,24 @@ assert.equal(detail.children[0].children[1].textContent,ctx.allContent.es.projec
 close.click();assert.equal(dialog.open,false,'project closes');
 for (const [lang,content] of Object.entries(ctx.allContent)) {
   assert.equal(content.projects.length,4);
+  const biloxi=content.projects.find(project=>project.id==='biloxi');
+  assert.equal(biloxi.demo,'biloxi/index.html');
+  assert.match(biloxi.summary,/modelo|model/i);
   for(const project of content.projects){
     if(project.demo){assert.ok(fs.existsSync(project.thumb)&&fs.existsSync(project.demo));continue;}
     assert.ok(project.question&&project.approach&&project.result&&project.limit,`${lang}/${project.id} content`);
     for(const asset of [project.thumb,...project.figures.map(figure=>figure[0])]) assert.ok(fs.existsSync(path.join('.',asset)),asset);
   }
 }
+const biloxiPage=fs.readFileSync('biloxi/index.html','utf8');
+assert.ok(biloxiPage.includes('data-en=')&&biloxiPage.includes('data-es='));
+assert.match(biloxiPage,/Rainfall–runoff modeling and model evaluation/);
+for(const asset of ['biloxi-basin.png','biloxi-rainfall-products.png','biloxi-event-response.png','biloxi-observed-simulated.png','biloxi-five-model-fdc.png','biloxi-five-model-tradeoffs.png','biloxi-seasonal-low-flow.png']){
+  assert.ok(biloxiPage.includes(`../assets/${asset}`),asset);
+  assert.ok(fs.existsSync(`assets/${asset}`),asset);
+}
+assert.ok(biloxiPage.includes('../assets/biloxi-seasonal-low-flow.png'));
+assert.ok(fs.existsSync('assets/biloxi-seasonal-low-flow.png'));
 for(const lang of ['ES','EN'])assert.ok(fs.existsSync(`assets/CV_${lang}.pdf`));
 assert.ok(fs.existsSync('assets/alejandro-watercolor.webp'));
 assert.ok(fs.statSync('assets/github-avatar.jpg').size<1000000);
