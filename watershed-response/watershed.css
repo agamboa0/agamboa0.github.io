@@ -1,0 +1,11 @@
+main{max-width:1000px}
+section>figure{max-width:930px;margin-inline:auto}
+section>figure+figure{margin-top:25px}
+.methodline{margin-top:22px;padding:16px 20px;border:1px solid #cfe2dd;border-radius:6px;background:#eaf4f0;color:#24534e;font-weight:600}
+.hero p,section p{max-width:77ch}
+figcaption{line-height:1.5}
+@media(max-width:740px){
+  .hero,section{padding-block:30px}
+  figure{padding:12px}
+  figcaption{text-align:left}
+}

@@ -17,9 +17,11 @@ selector; `?lang=es` or `?lang=en` sets the initial language.
 - `content.js` contains the translated project narratives and limitations.
 - `assets/` contains approved result figures and the current CVs. Published CVs
   contain the contact details visible in the documents.
-- `biloxi/` and `tucson/` are bilingual project pages linked from the home
-  cards. Tucson's interactive threshold counts and IDF readout use aggregate
-  results; its figures show processed comparisons, not raw time-series data.
+- `biloxi/`, `tucson/` and `watershed-response/` are bilingual project pages
+  linked from the home cards. Tucson's interactive threshold counts and IDF
+  readout use aggregate results; the watershed case shows processed figures
+  and separates observed records from estimated AET/baseflow and a conceptual
+  soil-model experiment.
 - Figures show processed results; raw field data are not included. Project
   descriptions retain technical caveats and external data attributions.
 - This site does not link to project repositories. Review each repository's
